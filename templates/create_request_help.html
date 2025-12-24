@@ -1,0 +1,145 @@
+
+{% extends 'base.html' %}
+{% block title %}Створити запит на допомогу{% endblock %}
+
+{% block content %}
+<div class="form-wrapper">
+  <div class="form-card">
+    <div class="card-header">
+      <span class="header-icon">✨</span>
+      <h2>🤝 Запит на допомогу</h2>
+      <p class="subtitle">Опишіть, яка підтримка вам потрібна.</p>
+    </div>
+
+    <form method="post" class="request-form">
+      {% csrf_token %}
+      {{ form.as_p }}
+
+      <div class="button-container">
+        <button type="submit" class="btn-submit">
+          🚀 Надіслати Запит
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<style>
+/* Основні стилі та фон */
+.form-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 80vh;
+  /* Градієнт, що нагадує свіже повітря або надію */
+  background: linear-gradient(135deg, #e0f2f1 0%, #c8e6c9 100%);
+  padding: 40px 20px;
+}
+
+/* Картка форми */
+.form-card {
+  background: white;
+  padding: 40px;
+  border-radius: 20px; /* Більш м'які кути */
+  /* Елегантна, м'яка тінь */
+  box-shadow: 0 10px 30px rgba(46, 125, 50, 0.25),
+              0 0 0 5px rgba(102, 187, 106, 0.1); /* Легке обрамлення */
+  width: 100%;
+  max-width: 450px;
+  transition: transform 0.3s ease-in-out;
+}
+
+.form-card:hover {
+    transform: translateY(-3px); /* Легкий ефект підняття при наведенні */
+}
+
+/* Заголовок та підзаголовок */
+.card-header {
+  text-align: center;
+  margin-bottom: 25px;
+  border-bottom: 1px solid #e0e0e0;
+  padding-bottom: 15px;
+}
+
+.card-header h2 {
+  color: #2e7d32; /* Глибокий зелений */
+  margin-top: 10px;
+  font-size: 1.8em;
+  font-weight: 700;
+}
+
+.header-icon {
+    font-size: 2.5em;
+    display: block;
+    line-height: 0;
+}
+
+.subtitle {
+    color: #616161;
+    font-size: 1.0em;
+    margin-top: 5px;
+}
+
+/* Стилі для полів форми (залежить від того, як Django рендерить) */
+.request-form p {
+    margin-bottom: 15px; /* Простір між полями */
+}
+
+.request-form label {
+    display: block;
+    font-weight: 600;
+    color: #424242;
+    margin-bottom: 5px;
+    font-size: 0.95em;
+}
+
+.request-form input[type="text"],
+.request-form input[type="email"],
+.request-form textarea,
+.request-form select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #bdbdbd;
+    border-radius: 8px;
+    box-sizing: border-box; /* Важливо для padding */
+    transition: border-color 0.3s, box-shadow 0.3s;
+    font-size: 1em;
+}
+
+.request-form input:focus,
+.request-form textarea:focus {
+    border-color: #66bb6a;
+    box-shadow: 0 0 0 3px rgba(102, 187, 106, 0.3); /* Ефект фокусу */
+    outline: none;
+}
+
+/* Кнопка */
+.button-container {
+    text-align: center;
+    margin-top: 30px;
+}
+
+.btn-submit {
+  background: #4caf50; /* Насичений, привабливий зелений */
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 12px 25px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 1.1em;
+  letter-spacing: 0.5px;
+  transition: background 0.3s ease, transform 0.1s;
+  box-shadow: 0 4px 15px rgba(76, 175, 80, 0.4);
+}
+
+.btn-submit:hover {
+    background: #388e3c;
+    box-shadow: 0 6px 20px rgba(56, 142, 60, 0.5);
+}
+
+.btn-submit:active {
+    transform: scale(0.98); /* Невеликий "клік" ефект */
+}
+</style>
+{% endblock %}

@@ -1,0 +1,179 @@
+{% extends 'base.html' %}
+{% block title %}Вхід{% endblock %}
+{% block content %}
+
+<div class="login-wrapper">
+  <div class="login-card">
+    <div class="icon">
+      🌿
+    </div>
+    <h2>Увійти в акаунт</h2>
+    <p class="subtitle">Раді бачити вас знову 💚</p>
+
+    <form method="post" novalidate>
+      {% csrf_token %}
+      {{ form.non_field_errors }}
+
+      {% for field in form %}
+        <div class="form-group">
+          <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+          {{ field }}
+          {% if field.errors %}
+            <div class="error">{{ field.errors|join:", " }}</div>
+          {% endif %}
+        </div>
+      {% endfor %}
+
+      <button type="submit" class="btn-submit">Увійти</button>
+    </form>
+
+    <p class="register-link">Ще не маєте акаунта? <a href="{% url 'register' %}">Реєстрація</a></p>
+  </div>
+</div>
+
+<style>
+  /* 🌿 Загальний фон */
+  .login-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 75vh;
+    background: radial-gradient(circle at 20% 40%, #e8f5e9 0%, #c8e6c9 60%, #a5d6a7 100%);
+    animation: fadeIn 0.8s ease-in;
+  }
+
+  /* 🌿 Картка входу */
+  .login-card {
+    background: white;
+    padding: 45px 50px;
+    border-radius: 20px;
+    box-shadow: 0 4px 30px rgba(56, 142, 60, 0.25);
+    max-width: 420px;
+    width: 100%;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .login-card::before {
+    content: "";
+    position: absolute;
+    top: -100px;
+    left: -100px;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(129, 199, 132, 0.25), transparent 70%);
+    border-radius: 50%;
+    animation: glow 6s infinite alternate ease-in-out;
+    z-index: 0;
+  }
+
+  @keyframes glow {
+    from { transform: translate(0, 0); opacity: 0.8; }
+    to { transform: translate(40px, 30px); opacity: 0.5; }
+  }
+
+  .login-card * {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* 🌿 Іконка */
+  .icon {
+    font-size: 42px;
+    margin-bottom: 10px;
+    color: #66bb6a;
+  }
+
+  /* 🌿 Текст */
+  .login-card h2 {
+    color: #2e7d32;
+    margin-bottom: 10px;
+  }
+
+  .login-card .subtitle {
+    color: #558b2f;
+    font-size: 15px;
+    margin-bottom: 30px;
+  }
+
+  /* 🌿 Поля */
+  .form-group {
+    text-align: left;
+    margin-bottom: 18px;
+  }
+
+  .form-group label {
+    display: block;
+    font-weight: 600;
+    color: #2e7d32;
+    margin-bottom: 6px;
+  }
+
+  .form-group input {
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #a5d6a7;
+    font-size: 15px;
+    transition: border-color 0.3s, box-shadow 0.3s;
+  }
+
+  .form-group input:focus {
+    border-color: #66bb6a;
+    box-shadow: 0 0 8px rgba(102, 187, 106, 0.4);
+    outline: none;
+  }
+
+  .error {
+    color: #c62828;
+    font-size: 13px;
+    margin-top: 4px;
+  }
+
+  /* 🌿 Кнопка */
+  .btn-submit {
+    background: linear-gradient(135deg, #81c784, #66bb6a);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 20px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    width: 100%;
+    transition: background 0.3s ease, transform 0.2s ease;
+    margin-top: 15px;
+  }
+
+  .btn-submit:hover {
+    background: linear-gradient(135deg, #66bb6a, #388e3c);
+    transform: translateY(-2px);
+  }
+
+  /* 🌿 Посилання */
+  .register-link {
+    margin-top: 25px;
+    font-size: 14px;
+    color: #388e3c;
+  }
+
+  .register-link a {
+    color: #1b5e20;
+    font-weight: bold;
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+
+  .register-link a:hover {
+    color: #2e7d32;
+    text-decoration: underline;
+  }
+
+  /* 🌿 Анімації */
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+{% endblock %}

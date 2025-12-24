@@ -1,0 +1,142 @@
+{% extends 'base.html' %}
+{% block title %}Реєстрація{% endblock %}
+{% block content %}
+<div class="register-wrapper">
+  <div class="register-card">
+    <h2>📝 Створити акаунт</h2>
+    <p class="subtitle">Приєднайтесь до нашої благодійної спільноти 💚</p>
+
+    <form method="post" novalidate>
+      {% csrf_token %}
+      {{ form.non_field_errors }}
+
+      {% for field in form %}
+        <div class="form-group">
+          <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+          {{ field }}
+          {% if field.errors %}
+            <div class="error">{{ field.errors|join:", " }}</div>
+          {% endif %}
+        </div>
+      {% endfor %}
+
+      <button type="submit" class="btn-submit">Зареєструватися</button>
+    </form>
+
+    <p class="login-link">Вже маєте акаунт? <a href="{% url 'login' %}">Увійти</a></p>
+  </div>
+</div>
+
+<style>
+  /* 🌿 Контейнер центрування */
+  .register-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 70vh;
+    background: radial-gradient(circle at 20% 30%, #e8f5e9, #c8e6c9, #a5d6a7);
+    animation: fadeIn 0.8s ease;
+  }
+
+  /* 🌿 Картка */
+  .register-card {
+    background: white;
+    padding: 40px 50px;
+    border-radius: 20px;
+    box-shadow: 0 4px 30px rgba(56, 142, 60, 0.2);
+    max-width: 420px;
+    width: 100%;
+    text-align: center;
+  }
+
+  .register-card h2 {
+    color: #2e7d32;
+    margin-bottom: 10px;
+  }
+
+  .register-card .subtitle {
+    color: #558b2f;
+    font-size: 15px;
+    margin-bottom: 30px;
+  }
+
+  /* 🌿 Поля */
+  .form-group {
+    text-align: left;
+    margin-bottom: 18px;
+  }
+
+  .form-group label {
+    display: block;
+    font-weight: 600;
+    color: #2e7d32;
+    margin-bottom: 6px;
+  }
+
+  .form-group input {
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #a5d6a7;
+    font-size: 15px;
+    transition: border-color 0.3s, box-shadow 0.3s;
+  }
+
+  .form-group input:focus {
+    border-color: #66bb6a;
+    box-shadow: 0 0 8px rgba(102, 187, 106, 0.4);
+    outline: none;
+  }
+
+  .error {
+    color: #c62828;
+    font-size: 13px;
+    margin-top: 4px;
+  }
+
+  /* 🌿 Кнопка */
+  .btn-submit {
+    background: linear-gradient(135deg, #81c784, #66bb6a);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 20px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    width: 100%;
+    transition: background 0.3s ease, transform 0.2s ease;
+    margin-top: 10px;
+  }
+
+  .btn-submit:hover {
+    background: linear-gradient(135deg, #66bb6a, #388e3c);
+    transform: translateY(-2px);
+  }
+
+  /* 🌿 Посилання */
+  .login-link {
+    margin-top: 20px;
+    font-size: 14px;
+    color: #388e3c;
+  }
+
+  .login-link a {
+    color: #1b5e20;
+    font-weight: bold;
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+
+  .login-link a:hover {
+    color: #2e7d32;
+    text-decoration: underline;
+  }
+
+  /* 🌿 Анімація */
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+{% endblock %}

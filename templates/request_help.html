@@ -1,0 +1,237 @@
+{% extends 'base.html' %}
+{% block title %}🤝 Попросити допомогу{% endblock %}
+{% block content %}
+
+<div class="help-container">
+
+    <div class="vine-deco vine-left-top"></div>
+    <div class="vine-deco vine-right-bottom"></div>
+    <div class="sparkle-star star-1"></div>
+    <div class="sparkle-star star-2"></div>
+
+
+  <div class="help-header">
+    <h1>🤝 Попросити допомогу</h1>
+    <a href="{% url 'create_request_help' %}" class="btn-add">+ Створити запит</a>
+  </div>
+
+  {% if requests %}
+    <div class="offers-grid">
+      {% for req in requests %}
+        <div class="offer-box {% if req.is_helped %}helped{% endif %}">
+          <h3>{{ req.title }}</h3>
+          <p>{{ req.description|truncatechars:60 }}</p>
+          <p class="meta">👤 {{ req.user.username }}</p>
+
+          {% if req.is_helped %}
+            <span class="badge">✅ Допомогли</span>
+          {% else %}
+            <a href="{% url 'mark_helped' req.id %}" class="help-btn">💚 Допомогти</a>
+          {% endif %}
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="no-offers">Наразі ніхто не просив допомоги 💭</p>
+  {% endif %}
+</div>
+
+<style>
+/* 🎨 Змінні кольорів для легшого управління */
+:root {
+  --main-green: #2e7d32;
+  --light-green-bg: #dcedc8;
+  --white: #ffffff;
+  --light-gray: #f1f8f4;
+  --accent-btn: #a5d6a7;
+}
+
+.help-container {
+  width: 100%; /* Повинен займати 100% доступної ширини */
+  max-width: 1400px; /* Додайте max-width, щоб він не був занадто широким на великих екранах */
+  /* min-height, padding, background тощо - все залишається */
+
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* Це вже центрує його дочірні елементи */
+
+  /* Додайте auto-margin для самого контейнера, щоб він центрувався всередині body/main-wrapper */
+  margin-left: auto;
+  margin-right: auto;
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+}
+/* 🌿 СТИЛІ ДЕКОРАТИВНИХ ЛІАН */
+.vine-deco {
+    position: absolute;
+    width: 250px;
+    height: 250px;
+    background-color: transparent;
+    opacity: 0.1; /* Дуже прозорі, як фон */
+    z-index: 0;
+    pointer-events: none;
+
+    /* ВИКОРИСТАННЯ SVG ДЛЯ ФОРМИ ЛІАНИ (якщо не завантажується Imgur) */
+    /* Це простий, стилізований візерунок. Замініть на реальне зображення, якщо є. */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%232e7d32'%3E%3Cpath d='M10 21l-3-3H3c-1.1 0-2-.9-2-2V5c0-1.1.9-2 2-2h14c1.1 0 2 .9 2 2v3l3 3-3 3v3c0 1.1-.9 2-2 2h-4l-3 3z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-size: contain;
+}
+
+.vine-left-top {
+    top: -50px;
+    left: -50px;
+    transform: rotate(45deg);
+}
+
+.vine-right-bottom {
+    bottom: -50px;
+    right: -50px;
+    transform: rotate(-135deg);
+}
+
+
+/* ✨ СТИЛІ ДЕКОРАТИВНИХ ЗІРОК/БЛИСКІТОК */
+@keyframes sparkle {
+    0% { transform: scale(0.8) rotate(0deg); opacity: 0.6; }
+    50% { transform: scale(1.2) rotate(180deg); opacity: 1; }
+    100% { transform: scale(0.8) rotate(360deg); opacity: 0.6; }
+}
+
+.sparkle-star {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    opacity: 0.8;
+    z-index: 0;
+    pointer-events: none;
+    background-repeat: no-repeat;
+    background-size: contain;
+    animation: sparkle 4s infinite ease-in-out;
+    filter: drop-shadow(0 0 4px var(--main-green));
+
+    /* SVG для зірки */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23ffeb3b'%3E%3Cpath d='M12 17.27l6.18 3.73-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z'/%3E%3C/svg%3E");
+}
+
+.star-1 {
+    top: 15%;
+    left: 20%;
+    animation-delay: 0.5s;
+    width: 30px;
+    height: 30px;
+}
+
+.star-2 {
+    bottom: 10%;
+    right: 15%;
+    animation-delay: 2s;
+    width: 25px;
+    height: 25px;
+}
+
+/* 🌿 СТИЛІ КОНТЕНТУ */
+.help-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  max-width: 1200px;
+  margin-bottom: 30px;
+  z-index: 1;
+  border-bottom: 2px solid var(--light-green-bg);
+  padding-bottom: 15px;
+}
+.help-header h1 {
+  color: var(--main-green);
+  font-size: 38px;
+  font-weight: 900; /* Зробимо жирнішим */
+  text-shadow: 0 3px 8px rgba(46,125,50,0.3); /* Посилимо тінь */
+}
+.btn-add {
+  background: var(--accent-btn);
+  color: var(--main-green);
+  font-weight: 700;
+  padding: 14px 28px; /* Трохи більша кнопка */
+  border-radius: 50px; /* Більш округла */
+  text-decoration: none;
+  transition: background 0.3s, transform 0.2s, box-shadow 0.3s;
+  box-shadow: 0 6px 15px rgba(165,214,167,0.7);
+  z-index: 1;
+}
+.btn-add:hover { background: #81c784; transform: translateY(-5px); box-shadow: 0 10px 20px rgba(46,125,50,0.4); }
+
+.offers-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 30px;
+  width: 100%;
+  max-width: 1400px;
+  z-index: 1;
+}
+.offer-box {
+  background: var(--white);
+  color: var(--main-green);
+  width: 240px;
+  height: 240px;
+  border-radius: 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(46, 125, 50, 0.2); /* Посилимо тінь */
+  position: relative;
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s;
+  border: 3px solid var(--light-green-bg); /* Товстіша рамка */
+}
+.offer-box:hover { transform: translateY(-12px); box-shadow: 0 18px 35px rgba(46,125,50,0.4); }
+
+.help-btn {
+  background: var(--main-green); /* Темніший для контрасту */
+  color: white;
+  text-decoration: none;
+  padding: 10px 20px;
+  border-radius: 15px;
+  font-weight: bold;
+  transition: background 0.3s;
+}
+.help-btn:hover { background: #1b5e20; }
+
+.badge {
+  background: #1b5e20;
+  color: white;
+  padding: 8px 16px;
+  border-radius: 15px;
+  font-weight: bold;
+}
+.offer-box.helped { opacity: 0.6; filter: none; } /* Зробимо прозорішим */
+
+.no-offers {
+  color: var(--main-green);
+  font-size: 24px;
+  margin-top: 60px;
+  font-weight: 600;
+  text-shadow: 1px 1px 3px rgba(0,0,0,0.1);
+}
+
+/* Прибираємо зайві порожні стилі */
+.help-container::before { content: none; }
+.help-container::after { content: none; }
+@keyframes sway { content: none; }
+
+@media (max-width: 768px) {
+  .help-header {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .help-header h1 { margin-bottom: 20px; }
+  .vine-deco, .sparkle-star { display: none; } /* Прибираємо декор на мобільних */
+}
+</style>
+
+
+{% endblock %}

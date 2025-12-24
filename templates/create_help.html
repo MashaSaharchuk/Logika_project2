@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+{% block title %}💚 Додати допомогу{% endblock %}
+{% block content %}
+<div class="form-wrapper">
+  <div class="form-card">
+    <h2>💚 Додати допомогу</h2>
+
+    <form method="post">
+      {% csrf_token %}
+      <label>Назва допомоги</label>
+      <input type="text" name="title" placeholder="Наприклад: Передам одяг дітям" required>
+
+      <label>Опис</label>
+      <textarea name="description" rows="4" placeholder="Опишіть, яку допомогу ви можете надати..." required></textarea>
+
+      <button type="submit" class="btn-submit">✅ Зберегти</button>
+      <a href="{% url 'offer_help' %}" class="btn-cancel">Скасувати</a>
+    </form>
+  </div>
+</div>
+
+<style>
+.form-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 75vh;
+  background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+}
+.form-card {
+  background: white;
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 4px 25px rgba(56,142,60,0.25);
+  width: 400px;
+}
+h2 {
+  color: #2e7d32;
+  margin-bottom: 20px;
+}
+label {
+  font-weight: 600;
+  color: #2e7d32;
+  display: block;
+  margin-bottom: 6px;
+}
+input, textarea {
+  width: 100%;
+  border: 1px solid #a5d6a7;
+  border-radius: 8px;
+  padding: 10px;
+  margin-bottom: 15px;
+}
+.btn-submit, .btn-cancel {
+  display: inline-block;
+  padding: 10px 20px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  text-decoration: none;
+}
+.btn-submit {
+  background: linear-gradient(135deg, #81c784, #66bb6a);
+  color: white;
+}
+.btn-submit:hover {
+  background: linear-gradient(135deg, #66bb6a, #388e3c);
+}
+.btn-cancel {
+  background: #c8e6c9;
+  color: #2e7d32;
+  margin-left: 10px;
+}
+.btn-cancel:hover {
+  background: #a5d6a7;
+}
+</style>
+{% endblock %}

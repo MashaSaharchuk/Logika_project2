@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Головна{% endblock %}
+
+{% block content %}
+
+<h1>💚 Благодійна платформа</h1>
+
+<!-- ПРО НАС -->
+<section style="background: white; padding: 20px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); margin-bottom: 40px;">
+  <h2>🌿 Про нас</h2>
+  <p style="line-height: 1.6;">
+    Ми — благодійна платформа, створена для того, щоб люди могли легко допомагати одне одному.
+    Наше завдання — об’єднати тих, хто потребує підтримки, і тих, хто може її надати.
+    Щодня ми працюємо над тим, щоб зробити світ трішки добрішим 💚
+  </p>
+
+  <div style="display: flex; gap: 20px; margin-top: 20px;">
+    <img src="https://img.icons8.com/color/344/charity.png" width="120">
+    <img src="https://img.icons8.com/color/344/helping-hand.png" width="120">
+    <img src="https://img.icons8.com/color/344/volunteering.png" width="120">
+  </div>
+</section>
+
+<!-- ОСТАННІ НОВИНИ -->
+<h2>📰 Останні новини <a href="{% url 'news_list' %}" style="font-size:16px;">→ Більше</a></h2>
+<div style="display:flex; gap:20px; flex-wrap:wrap;">
+  {% for n in news %}
+  <div style="background:white; padding:15px; border-radius:10px; width:28%; box-shadow:0 4px 10px rgba(0,0,0,0.1);">
+    <h3>{{ n.title }}</h3>
+    <p>{{ n.short_description }}</p>
+  </div>
+  {% endfor %}
+</div>
+
+<!-- ОСТАННЯ ДОПОМОГА -->
+<h2>💚 Останні пропозиції допомоги <a href="{% url 'offer_help' %}">→ Більше</a></h2>
+<div style="display:flex; gap:20px; flex-wrap:wrap;">
+  {% for o in offers %}
+  <div style="background:white; padding:15px; border-radius:10px; width:28%; box-shadow:0 4px 10px rgba(0,0,0,0.1);">
+    <h3>{{ o.title }}</h3>
+    <p>{{ o.description|truncatechars:80 }}</p>
+  </div>
+  {% endfor %}
+</div>
+
+<!-- ОСТАННІ ЗАПИТИ -->
+<h2>🤝 Останні запити про допомогу <a href="{% url 'request_help' %}">→ Більше</a></h2>
+<div style="display:flex; gap:20px; flex-wrap:wrap;">
+  {% for r in requests %}
+  <div style="background:white; padding:15px; border-radius:10px; width:28%; box-shadow:0 4px 10px rgba(0,0,0,0.1);">
+    <h3>{{ r.title }}</h3>
+    <p>{{ r.description|truncatechars:80 }}</p>
+  </div>
+  {% endfor %}
+</div>
+
+{% endblock %}

@@ -1,0 +1,310 @@
+{% extends "base.html" %}
+{% block title %}Новини природи{% endblock %}
+
+{% block content %}
+
+<div class="news-container">
+
+    <div class="leaf-float-1">🍃</div>
+    <div class="leaf-float-2">🌿</div>
+    <div class="leaf-float-3">🌱</div>
+
+    <div class="header-section">
+        <span class="leaf-icon left">🌿</span>
+        <h1 class="page-title">Свіжі Новини</h1>
+        {% if request.user.is_staff %}
+        <a href="{% url 'news_create' %}" class="btn-create-news">
+            ➕ Створити новину
+        </a>
+        {% endif %}
+        <span class="leaf-icon right">🌿</span>
+
+    </div>
+
+    {% if news %}
+        <div class="news-grid">
+            {% for item in news %}
+            <article class="news-card">
+
+                {% if item.image %}
+                <div class="image-wrapper">
+                    <img src="{{ item.image.url }}" alt="{{ item.title }}" class="news-img">
+                    <div class="date-badge">
+                        📅 {{ item.created_at|date:"d.m.Y" }}
+                    </div>
+                </div>
+                {% endif %}
+
+                <div class="card-content">
+                    {% if not item.image %}
+                        <span class="date-text">📅 {{ item.created_at|date:"d.m.Y H:i" }}</span>
+                    {% endif %}
+
+                    <h2 class="news-headline">{{ item.title }}</h2>
+
+                    <div class="news-body">
+                        {{ item.text|linebreaksbr }}
+                    </div>
+
+                    {% if request.user.is_staff %}
+                    <div class="admin-controls">
+                        <a href="{% url 'news_edit' item.id %}" class="btn-icon edit" title="Редагувати">✎</a>
+                        <a href="{% url 'news_delete' item.id %}" class="btn-icon delete" title="Видалити">✕</a>
+                    </div>
+                    {% endif %}
+                </div>
+
+                <div class="card-leaf-decor"></div>
+            </article>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="no-news-message">
+            <div class="no-news-icon">🌳</div>
+            <h2 class="no-news-headline">Зараз новин немає</h2>
+            <p class="no-news-text">
+                Здається, ми ще не опублікували жодної новини. <br>
+                Спробуйте зайти пізніше або
+
+                {% if request.user.is_staff %}
+                    <a href="{% url 'news_create' %}">створіть першу!</a>
+                {% else %}
+                    зв'яжіться з адміністратором.
+                {% endif %}
+                </p>
+            {% if request.user.is_staff %}
+            <a href="{% url 'news_create' %}" class="btn-create-news big-btn">
+                ➕ Створити Новину
+            </a>
+            {% endif %}
+        </div>
+    {% endif %}
+</div>
+
+<style>
+/* --- Анімація плаваючого листя --- */
+@keyframes float {
+    0% { transform: translate(0, 0) rotate(0deg); opacity: 0.8; }
+    50% { transform: translate(-20px, 30px) rotate(15deg); opacity: 1; }
+    100% { transform: translate(0, 0) rotate(0deg); opacity: 0.8; }
+}
+
+.leaf-float-1, .leaf-float-2, .leaf-float-3 {
+    position: fixed;
+    font-size: 5rem;
+    opacity: 0.8;
+    z-index: 5;
+    pointer-events: none;
+    filter: drop-shadow(2px 2px 5px rgba(0,0,0,0.1));
+}
+
+.leaf-float-1 { top: 10%; left: 5%; animation: float 10s ease-in-out infinite alternate; }
+.leaf-float-2 { top: 50%; right: 3%; animation: float 12s ease-in-out infinite reverse; }
+.leaf-float-3 { bottom: 15%; left: 15%; font-size: 4rem; opacity: 0.7; animation: float 8s ease-in-out infinite; }
+
+
+/* --- Загальні налаштування --- */
+body {
+    background-color: #f1f8e9; /* Світло-зелений фон */
+    background-image: radial-gradient(#c8e6c9 1px, transparent 1px);
+    background-size: 20px 20px; /* Ефект крапок */
+    min-height: 100vh; /* Щоб фон працював навіть без контенту */
+}
+
+.news-container {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 0 20px;
+    position: relative;
+    z-index: 10; /* Контент поверх плаваючого листя */
+}
+
+/* --- Заголовок та кнопка створення (ЗБЕРІГАЄМО) --- */
+.header-section {
+    text-align: center;
+    margin-bottom: 60px;
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    padding: 0 10px;
+}
+
+.page-title {
+    font-size: 3rem;
+    color: #1b5e20;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-shadow: 2px 2px 0px rgba(165, 214, 167, 0.4);
+    margin: 0 auto;
+    order: 2;
+    white-space: nowrap;
+}
+
+.leaf-icon {
+    font-size: 2.5rem;
+    animation: sway 3s ease-in-out infinite alternate;
+    order: 1;
+}
+.leaf-icon.right { order: 3; }
+
+/* СТИЛЬ КНОПКИ "СТВОРИТИ НОВИНУ" */
+.btn-create-news {
+    background: linear-gradient(90deg, #66bb6a, #43a047);
+    color: white;
+    font-weight: 700;
+    padding: 12px 20px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-size: 1.05rem;
+    box-shadow: 0 8px 15px rgba(67, 160, 71, 0.4);
+    transition: all 0.3s ease;
+    z-index: 10;
+}
+
+/* Кнопка на ПК */
+.header-section .btn-create-news {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.btn-create-news:hover {
+    background: linear-gradient(90deg, #43a047, #2e7d32);
+    transform: translateY(-50%) scale(1.05);
+    box-shadow: 0 12px 20px rgba(46, 125, 50, 0.5);
+}
+
+/* --- БЛОК "НОВИН НЕМАЄ" (НОВИЙ СТИЛЬ) --- */
+.no-news-message {
+    text-align: center;
+    background: white;
+    padding: 60px 40px;
+    border-radius: 25px;
+    box-shadow: 0 15px 30px rgba(27, 94, 32, 0.15);
+    margin-top: 50px;
+    border: 3px solid #a5d6a7;
+    animation: fadeIn 1s ease-out;
+}
+
+.no-news-icon {
+    font-size: 5rem;
+    color: #4caf50;
+    margin-bottom: 20px;
+    animation: bounce 2s infinite alternate;
+}
+
+.no-news-headline {
+    color: #1b5e20;
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+}
+
+.no-news-text {
+    color: #37474f;
+    font-size: 1.2rem;
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+.no-news-text a {
+    color: #2e7d32;
+    font-weight: bold;
+    text-decoration: underline;
+    transition: color 0.2s;
+}
+
+.no-news-text a:hover {
+    color: #4caf50;
+}
+
+.big-btn {
+    width: auto;
+    display: inline-flex;
+    margin-top: 15px;
+    padding: 15px 30px;
+    font-size: 1.15rem;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes bounce {
+    from { transform: translateY(0); }
+    to { transform: translateY(-10px); }
+}
+
+
+/* --- Картки новин (ЗБЕРІГАЄМО) --- */
+.news-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 50px;
+}
+.news-card {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(27, 94, 32, 0.1);
+    position: relative;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid #e8f5e9;
+}
+.news-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(27, 94, 32, 0.2);
+}
+.card-leaf-decor {
+    position: absolute;
+    bottom: -20px;
+    right: -20px;
+    width: 100px;
+    height: 100px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23a5d6a7' opacity='0.3'%3E%3Cpath d='M17,8C8,10 5.9,16.17 3.82,21.34L5.71,22L6.66,19.7C7.14,19.87 7.64,20 8,20C19,20 22,3 22,3C21,5 14,5.25 9,6.25C4,7.25 2,11.5 2,13.5C2,15.5 3.75,17.25 3.75,17.25C7,8 17,8 17,8Z' /%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-size: contain;
+    pointer-events: none;
+    z-index: 0;
+}
+.image-wrapper { position: relative; width: 100%; height: 400px; }
+.news-img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+.news-card:hover .news-img { transform: scale(1.03); }
+.date-badge {
+    position: absolute; top: 20px; left: 20px; background: rgba(255, 255, 255, 0.9);
+    color: #2e7d32; padding: 8px 15px; border-radius: 20px; font-weight: bold;
+    font-size: 0.9rem; box-shadow: 0 4px 10px rgba(0,0,0,0.1); backdrop-filter: blur(5px);
+}
+.card-content { padding: 30px 40px; position: relative; z-index: 1; }
+.news-headline { font-size: 2rem; color: #1b5e20; margin: 0 0 15px 0; line-height: 1.2; }
+.news-body { font-size: 1.15rem; line-height: 1.7; color: #37474f; margin-bottom: 25px; }
+.admin-controls { display: flex; justify-content: flex-end; gap: 10px; border-top: 1px dashed #c8e6c9; padding-top: 15px; }
+.btn-icon {
+    width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center;
+    justify-content: center; text-decoration: none; font-size: 1.2rem; transition: all 0.2s;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+.edit { background: #e8f5e9; color: #2e7d32; }
+.edit:hover { background: #c8e6c9; color: #1b5e20; }
+.delete { background: #ffebee; color: #c62828; }
+.delete:hover { background: #ffcdd2; color: #b71c1c; }
+@keyframes sway { 0% { transform: rotate(-10deg); } 100% { transform: rotate(10deg); } }
+
+/* Адаптивність */
+@media (max-width: 950px) {
+    .header-section .btn-create-news:hover { transform: none; box-shadow: 0 8px 15px rgba(67, 160, 71, 0.4); }
+}
+
+@media (max-width: 768px) {
+    .image-wrapper { height: 250px; }
+    .page-title { font-size: 2rem; }
+    .card-content { padding: 20px; }
+    .news-headline { font-size: 1.5rem; }
+}
+</style>
+
+{% endblock %}

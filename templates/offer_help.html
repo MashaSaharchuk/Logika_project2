@@ -1,0 +1,286 @@
+{% extends 'base.html' %}
+{% block title %}🌱 Благодійна допомога{% endblock %}
+{% block content %}
+
+<div class="white-jungle-help-container">
+
+  <div class="leaf-deco leaf-top-left"></div>
+  <div class="leaf-deco leaf-bottom-right"></div>
+
+  <div class="help-header-eco">
+
+    <div class="header-content-eco">
+        <h1 class="eco-title">💚 Благодійна допомога</h1>
+        <p class="eco-description">
+            Тут ви знайдете всі актуальні пропозиції допомоги. Зробіть свій внесок
+            у нашу спільноту та подаруйте надію тим, хто цього потребує.
+        </p>
+    </div>
+
+    <a href="{% url 'create_help' %}" class="btn-add-eco">
+      <span class="icon">✨</span> Додати допомогу
+    </a>
+  </div>
+
+  <div class="main-content-eco">
+    {% if offers %}
+      <div class="offers-grid-eco">
+        {% for offer in offers %}
+          <a href="#" class="offer-card-eco">
+            <div class="card-content-eco">
+              <h3>{{ offer.title }}</h3>
+              <p>{{ offer.description|truncatechars:100 }}</p>
+            </div>
+            <div class="card-footer-eco">
+              <span class="meta-eco">👤 {{ offer.user.username }}</span>
+              <span class="view-details-eco">Деталі →</span>
+            </div>
+          </a>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="no-offers-container-eco">
+        <p class="no-offers-eco">Поки що немає жодної допомоги 💭</p>
+        <img src="https://i.imgur.com/G9QxZ2k.png" alt="No offers icon" class="no-offers-icon-eco">
+      </div>
+    {% endif %}
+  </div> </div>
+
+<style>
+/* 🍃 ПАЛІТРА ТА ОСНОВНІ СТИЛІ */
+:root {
+  --white: #ffffff;
+  --dark-green: #004d40; /* Темний/Малахітовий зелений */
+  --medium-green: #388e3c; /* Середній, акцентний зелений */
+  --light-green: #aed581; /* Світлий, м'який зелений */
+  --soft-bg: #f5fcf5; /* Дуже світлий, майже білий фон */
+  --shadow-dark: rgba(0, 77, 64, 0.3); /* Тінь від темно-зеленого */
+}
+
+/* 🍃 КОНТЕЙНЕР І ФОН */
+.white-jungle-help-container {
+  width: 100%;
+  min-height: 100vh;
+  padding: 50px 5%;
+  box-sizing: border-box;
+  background: var(--soft-bg); /* Білий фон */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  color: var(--dark-green);
+}
+
+.main-content-eco {
+    width: 100%;
+    max-width: 1300px;
+    padding: 0 15px;
+    z-index: 1; /* Для відображення над декораціями */
+}
+
+
+/* 🍃 ДЕКОРАЦІЇ (ЛИСТЯ) */
+.leaf-deco {
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  background: url('https://i.imgur.com/G9QxZ2k.png') no-repeat center/contain; /* Заглушка листка */
+  opacity: 0.08; /* Дуже прозорі */
+  pointer-events: none;
+  z-index: 0;
+  filter: grayscale(100%) brightness(0.5); /* Темний, сіруватий відтінок листка */
+}
+.leaf-top-left {
+    top: -50px;
+    left: -50px;
+    transform: rotate(45deg);
+    width: 250px;
+    height: 250px;
+}
+.leaf-bottom-right {
+    bottom: -50px;
+    right: -50px;
+    transform: rotate(-135deg);
+    width: 200px;
+    height: 200px;
+}
+
+/* 🍃 ЗАГОЛОВОК, ОПИС І КНОПКА */
+.help-header-eco {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  max-width: 1300px;
+  margin-bottom: 50px;
+  padding: 0 15px;
+  flex-wrap: wrap;
+  z-index: 1;
+}
+
+.header-content-eco {
+    max-width: 70%;
+}
+
+.eco-title {
+  color: var(--dark-green); /* Темно-зелений заголовок */
+  font-size: 48px; /* Більший */
+  font-weight: 900;
+  margin: 0 0 10px 0;
+  letter-spacing: 1px;
+  text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.eco-description {
+    color: #424242;
+    font-size: 18px;
+    margin: 0;
+    line-height: 1.4;
+    font-weight: 500;
+}
+
+.btn-add-eco {
+  background: var(--dark-green); /* Темно-зелена кнопка */
+  color: var(--white);
+  font-weight: 700;
+  padding: 14px 32px;
+  border-radius: 50px;
+  text-decoration: none;
+  transition: background 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+  display: flex;
+  align-items: center;
+  box-shadow: 0 6px 15px var(--shadow-dark);
+  font-size: 1.1rem;
+}
+
+.btn-add-eco:hover {
+  background: var(--medium-green); /* Середній зелений при наведенні */
+  transform: translateY(-4px);
+  box-shadow: 0 10px 20px var(--shadow-dark);
+}
+
+.btn-add-eco .icon {
+  margin-right: 10px;
+  font-size: 20px;
+}
+
+/* 🍃 СІТКА КАРТОК */
+.offers-grid-eco {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 30px;
+  width: 100%;
+}
+
+/* 🍃 КАРТКА ПРОПОЗИЦІЇ */
+.offer-card-eco {
+  background: var(--white);
+  color: var(--dark-green);
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: left;
+  /* Чітка тінь для виділення на білому тлі */
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s, box-shadow 0.3s, border 0.3s;
+  text-decoration: none;
+  padding: 25px;
+  min-height: 200px;
+  border: 1px solid var(--soft-bg);
+}
+
+.offer-card-eco:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 15px 35px var(--shadow-dark);
+  border: 1px solid var(--light-green); /* Легка рамка */
+}
+
+.card-content-eco h3 {
+  font-size: 24px;
+  margin-top: 0;
+  margin-bottom: 12px;
+  font-weight: 800;
+  color: var(--dark-green); /* Дуже темний заголовок */
+}
+
+.card-content-eco p {
+  font-size: 16px;
+  color: #555555;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.card-footer-eco {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 20px;
+  padding-top: 15px;
+  border-top: 2px dashed var(--light-green);
+}
+
+.offer-card-eco .meta-eco {
+  font-size: 14px;
+  color: var(--medium-green);
+  font-weight: 600;
+}
+
+.offer-card-eco .view-details-eco {
+  font-size: 15px;
+  color: var(--medium-green);
+  font-weight: 700;
+  transition: color 0.3s;
+}
+
+.offer-card-eco:hover .view-details-eco {
+  color: var(--dark-green);
+}
+
+/* 🍃 КОЛИ НЕМАЄ ПРОПОЗИЦІЙ */
+.no-offers-container-eco {
+    text-align: center;
+    margin-top: 100px;
+    padding: 60px;
+    border: 3px dashed var(--light-green);
+    border-radius: 25px;
+    background: var(--white);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.05);
+}
+.no-offers-eco {
+  color: var(--dark-green);
+  font-size: 26px;
+  font-weight: 700;
+  margin-bottom: 25px;
+}
+.no-offers-icon-eco {
+    width: 80px;
+    height: 80px;
+    filter: invert(15%) sepia(80%) saturate(600%) hue-rotate(150deg); /* Темно-зелений відтінок */
+}
+
+/* 🍃 АДАПТИВНІСТЬ */
+@media (max-width: 992px) {
+  .help-header-eco {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .header-content-eco {
+      max-width: 100%;
+      margin-bottom: 20px;
+  }
+  .eco-title { font-size: 38px; }
+  .btn-add-eco {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 768px) {
+  .eco-title { font-size: 32px; }
+  .offers-grid-eco { grid-template-columns: 1fr; }
+}
+</style>
+
+{% endblock %}

@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+{% block title %}Видалити допомогу{% endblock %}
+{% block content %}
+<div class="delete-wrapper">
+  <div class="delete-card">
+    <h2>🗑️ Ви дійсно хочете видалити цю допомогу?</h2>
+    <p><strong>{{ offer.title }}</strong></p>
+    <p>{{ offer.description }}</p>
+
+    <form method="post">
+      {% csrf_token %}
+      <button type="submit" class="btn-delete">Так, видалити</button>
+      <a href="{% url 'profile' %}" class="btn-cancel">Скасувати</a>
+    </form>
+  </div>
+</div>
+
+<style>
+.delete-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 70vh;
+  background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+}
+.delete-card {
+  background: white;
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 4px 25px rgba(56,142,60,0.25);
+  width: 400px;
+  text-align: center;
+}
+.btn-delete, .btn-cancel {
+  display: inline-block;
+  padding: 10px 20px;
+  border-radius: 8px;
+  border: none;
+  text-decoration: none;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 15px;
+}
+.btn-delete {
+  background: linear-gradient(135deg, #ef5350, #d32f2f);
+  color: white;
+}
+.btn-delete:hover {
+  background: linear-gradient(135deg, #d32f2f, #b71c1c);
+}
+.btn-cancel {
+  background: #c8e6c9;
+  color: #2e7d32;
+  margin-left: 10px;
+}
+.btn-cancel:hover {
+  background: #a5d6a7;
+}
+</style>
+{% endblock %}
